@@ -1,0 +1,24 @@
+gimbal_node:
+  ros__parameters:
+    pod_ip: "192.168.123.108"
+    startup_pip_mode: 1
+
+video_node:
+  ros__parameters:
+    rtsp_url: "rtsp://192.168.123.108"
+
+    split_pip: true
+    publish_compressed: true
+    publish_raw: false
+
+    rgb_topic: "/third_person_cam/compressed"
+    thermal_topic: "/z2_thermal_cam/compressed"
+
+    # Current verified stream: 2560 x 1440, PiP mode 1.
+    thermal_roi: [1707, 0, 853, 640]
+    thermal_colormap: "iron"
+    thermal_invert: false
+
+    jpeg_quality: 80
+    compressed_max_fps: 25.0
+    rgb_compressed_width: 1280

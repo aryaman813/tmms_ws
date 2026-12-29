@@ -52,6 +52,9 @@ install/
 log/
 
 *.tar.gz
+app/tmms_ui/*.tar
+
+/b2_incident/
 
 app/tmms_recordings/
 *.key

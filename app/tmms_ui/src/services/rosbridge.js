@@ -62,6 +62,36 @@ export function publishThirdPersonCamControl(cmd) {
   getPublisher('/third_person_cam_control', 'std_msgs/String').publish({ data: cmd })
 }
 
+export function recenterThirdPersonGimbal(onResult, onError) {
+  callRosService(
+    '/gimbal/recentre',
+    'std_srvs/srv/Trigger',
+    {},
+    onResult,
+    onError,
+    5
+  )
+}
+
+export function stepThirdPersonGimbal(
+  pitchDegrees,
+  yawDegrees,
+  onResult,
+  onError
+) {
+  callRosService(
+    '/gimbal/step_angle',
+    'z2mini_msgs/srv/StepAngle',
+    {
+      d_pitch_deg: pitchDegrees,
+      d_yaw_deg: yawDegrees,
+    },
+    onResult,
+    onError,
+    5
+  )
+}
+
 // Returns cleanup fn: call in useEffect cleanup
 export function subscribe(topicName, messageType, callback) {
   const topic = new Topic({

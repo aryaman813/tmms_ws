@@ -37,7 +37,11 @@ RUN apt-get update && \
     ros-jazzy-yasmin \
     ros-jazzy-yasmin-* \
     ros-jazzy-pointcloud-to-laserscan \
-    ros-jazzy-spatio-temporal-voxel-layer   
+    ros-jazzy-spatio-temporal-voxel-layer \
+    libopencv-dev \
+    gstreamer1.0-libav \
+    gstreamer1.0-plugins-good \
+    gstreamer1.0-plugins-bad
 
 # Setup ROS environment
 SHELL ["/bin/bash", "-c"]
@@ -77,6 +81,9 @@ RUN echo "alias tar_install='tar -cvzf install.tar.gz install/'" >> /home/htxgrr
 # temp folder for building and installing dependencies
 RUN mkdir -p /home/htxgrrt/.htxgrrt/tmp
 
+# Build and install SDK dependencies as root inside the image.
+USER root
+
 # build and install LivoxSDK2, required to build fastlio, runtime not needed
 RUN cd /home/htxgrrt/.htxgrrt/tmp && \
     git clone --depth=1 https://github.com/Livox-SDK/Livox-SDK2.git && \
@@ -97,6 +104,9 @@ RUN cd /home/htxgrrt/.htxgrrt/tmp && \
 
 # clean up
 RUN rm -rf /home/htxgrrt/.htxgrrt/tmp
+
+# Keep the existing non-root default for the final image.
+USER htxgrrt
 
 
 # Default entrypoint

@@ -14,6 +14,7 @@ import { MappingPage } from './components/MappingPage'
 import { NavigationPage } from './components/NavigationPage'
 import { PathEditorPage } from './components/PathEditorPage'
 import { C2Page } from './components/C2Page'
+import { ThirdPersonWidget } from './components/widgets/ThirdPersonWidget'
 
 export default function App() {
   const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'dark')
@@ -100,7 +101,7 @@ export default function App() {
             max={0.55}
           />
 
-          {/* RIGHT — wrist cam over the two control widgets */}
+          {/* RIGHT — wrist cam and third person cam over the two control widgets */}
           <div
             ref={rightColRef}
             style={{
@@ -111,8 +112,22 @@ export default function App() {
               overflow: 'hidden',
             }}
           >
-            <div style={{ height: `${wristPct * 100}%`, flexShrink: 0, overflow: 'hidden' }}>
-              <CameraWidget topicName="/wrist_cam/compressed" title="WRIST CAM" />
+            <div
+              style={{
+                height: `${(wristPct) * 100}%`,
+                flexShrink: 0,
+                display: 'flex',
+                flexDirection: 'row',
+                overflow: 'hidden',
+              }}
+            >
+              <div style={{ flex: 1, minWidth: 0, overflow: 'hidden' }}>
+                <ThirdPersonWidget />
+              </div>
+              
+              <div style={{ flex: 1, minWidth: 0, overflow: 'hidden' }}>
+                <CameraWidget topicName="/wrist_cam/compressed" title="WRIST CAM" />
+              </div>
             </div>
 
             <ResizeHandle

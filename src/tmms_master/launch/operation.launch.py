@@ -2,13 +2,15 @@ import os
 import platform
 
 from launch import LaunchDescription
-from launch.actions import ExecuteProcess, IncludeLaunchDescription, TimerAction
+from launch.actions import ExecuteProcess, IncludeLaunchDescription, TimerAction, DeclareLaunchArgument
 from launch.launch_description_sources import (
     AnyLaunchDescriptionSource, PythonLaunchDescriptionSource)
-from launch.substitutions import Command
+from launch.substitutions import Command, LaunchConfiguration
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 from ament_index_python.packages import get_package_share_directory
+from launch.conditions import IfCondition
+
 
 _Z1_CTRL_BIN_BY_ARCH = {
     'aarch64': 'z1_ctrl_arm64',
@@ -47,6 +49,20 @@ def generate_launch_description():
     maps_dir = '/home/htxgrrt/.htxgrrt/maps'
 
     return LaunchDescription([
+
+        DeclareLaunchArgument(
+        'third_person_camera',
+        default_value='true',
+        description='Start the Z2 Mini third-person camera',
+        ),
+
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(
+                os.path.join(master_share, 'launch', 'third_person_camera.launch.py')),
+                
+                condition=IfCondition(LaunchConfiguration('third_person_camera')),
+        ),
+
         # Publishes robot_description + TF for the URDF's kinematic tree from
         Node(
             package='robot_state_publisher',
